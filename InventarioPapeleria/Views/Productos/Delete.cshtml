@@ -1,0 +1,31 @@
+@model Producto
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+
+<h2 class="fw-bold mb-4">ELIMINAR PRODUCTO</h2>
+
+<div class="card-panel" style="max-width:520px;">
+    <p class="fs-5">¿Confirmas que deseas eliminar el siguiente producto?</p>
+
+    <dl class="row">
+        <dt class="col-sm-4">Código</dt>
+        <dd class="col-sm-8">@Model.Codigo</dd>
+        <dt class="col-sm-4">Nombre</dt>
+        <dd class="col-sm-8">@Model.Nombre</dd>
+        <dt class="col-sm-4">Stock</dt>
+        <dd class="col-sm-8">@Model.Stock</dd>
+        <dt class="col-sm-4">Precio</dt>
+        <dd class="col-sm-8">$@Model.Precio.ToString("N2")</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger fw-bold flex-fill py-2">
+                <i class="bi bi-trash"></i> SÍ, ELIMINAR
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary py-2">Cancelar</a>
+        </div>
+    </form>
+</div>

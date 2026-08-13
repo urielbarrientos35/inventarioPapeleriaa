@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Acceso denegado";
+    Layout = "_LoginLayout";
+}
+
+<div class="login-card text-center">
+    <i class="bi bi-shield-lock display-4 text-danger"></i>
+    <h4 class="fw-bold mt-3">Acceso denegado</h4>
+    <p class="text-muted">No tienes permisos para acceder a esta sección.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-dark">Volver al Dashboard</a>
+</div>

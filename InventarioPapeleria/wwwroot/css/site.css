@@ -1,0 +1,158 @@
+:root {
+    --sg-dark: #212529;
+    --sg-border: #dcdcdc;
+    --sg-accent: #2f2f2f;
+    --sg-bg: #f7f6f3;
+}
+
+body {
+    background-color: var(--sg-bg);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #222;
+}
+
+/* ---- Layout shell ---- */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: #fff;
+    border-bottom: 3px solid var(--sg-dark);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 1.9rem;
+}
+
+.brand-title {
+    font-weight: 700;
+    letter-spacing: .5px;
+    font-size: 1.05rem;
+    line-height: 1.1;
+}
+
+.brand-subtitle {
+    font-size: .75rem;
+    color: #777;
+    letter-spacing: .5px;
+}
+
+.app-body {
+    display: flex;
+    flex: 1;
+}
+
+.app-sidebar {
+    width: 210px;
+    background: #fff;
+    border-right: 2px solid var(--sg-border);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.app-sidebar .nav-link {
+    color: #444;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: .95rem;
+    border-left: 3px solid transparent;
+}
+
+.app-sidebar .nav-link i {
+    margin-right: 10px;
+}
+
+.app-sidebar .nav-link:hover {
+    background: #f1f1f1;
+}
+
+.app-sidebar .nav-link.active {
+    background: #f1f1f1;
+    border-left: 3px solid var(--sg-dark);
+    color: #000;
+}
+
+.app-sidebar .nav-link.disabled {
+    color: #bbb;
+    cursor: not-allowed;
+}
+
+.app-content {
+    flex: 1;
+    padding: 28px 32px;
+}
+
+/* ---- Login screen ---- */
+.login-body {
+    background-color: var(--sg-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 460px;
+    padding: 24px;
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.login-card {
+    background: #fff;
+    border: 2px solid var(--sg-dark);
+    border-radius: 6px;
+    padding: 32px;
+}
+
+/* ---- Shared components ---- */
+.card-panel {
+    background: #fff;
+    border: 2px solid var(--sg-dark);
+    border-radius: 6px;
+    padding: 22px;
+    height: 100%;
+}
+
+.table-productos thead {
+    background: #f1f1f1;
+}
+
+.stat-number {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.btn-dark-outline {
+    border: 2px solid var(--sg-dark);
+    background: #fff;
+    color: var(--sg-dark);
+    font-weight: 600;
+}
+
+.btn-dark-outline:hover {
+    background: var(--sg-dark);
+    color: #fff;
+}

@@ -1,0 +1,72 @@
+@model ReporteInventarioViewModel
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<h2 class="fw-bold mb-4">REPORTES</h2>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">TOTAL DE PRODUCTOS</div>
+            <div class="stat-number">@Model.TotalProductos</div>
+            <div class="small text-muted mt-2">Productos activos en el catálogo</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">VALOR DEL INVENTARIO</div>
+            <div class="stat-number">$@Model.ValorInventario.ToString("N2")</div>
+            <div class="small text-muted mt-2">MXN — actualizado en este momento</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">PRODUCTOS AGOTADOS</div>
+            <div class="stat-number text-danger">@Model.ProductosAgotados</div>
+            <div class="small text-muted mt-2">Productos con stock cero</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-md-7">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">PRODUCTOS CON STOCK CERO</div>
+            @if (Model.ListaAgotados.Count == 0)
+            {
+                <p class="text-muted mb-0">No hay productos agotados actualmente.</p>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var p in Model.ListaAgotados)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@p.Nombre</span>
+                            <span class="text-muted">@p.Codigo</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">VALOR POR ESTADO</div>
+            @foreach (var item in Model.ValorPorEstado)
+            {
+                <div class="d-flex justify-content-between mb-2">
+                    <span>@item.Key</span>
+                    <span class="fw-semibold">$@item.Value.ToString("N2")</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Exportar" class="btn btn-dark-outline fw-bold">
+        <i class="bi bi-download"></i> EXPORTAR REPORTE (CSV)
+    </a>
+</div>

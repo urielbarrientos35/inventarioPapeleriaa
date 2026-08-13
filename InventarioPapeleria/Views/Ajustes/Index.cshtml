@@ -1,0 +1,78 @@
+@model EmpresaConfigViewModel
+@{
+    ViewData["Title"] = "Configuración";
+    var cambiarPassword = ViewBag.CambiarPassword as CambiarPasswordViewModel ?? new CambiarPasswordViewModel();
+}
+
+<h2 class="fw-bold mb-4">CONFIGURACIÓN</h2>
+
+@if (TempData["ErrorPassword"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorPassword"]</div>
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">DATOS DE LA EMPRESA</div>
+            <form asp-controller="Ajustes" asp-action="GuardarEmpresa" method="post">
+                <div class="mb-3">
+                    <label asp-for="NombreLegal" class="form-label">Nombre Legal</label>
+                    <input asp-for="NombreLegal" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Direccion" class="form-label">Dirección</label>
+                    <input asp-for="Direccion" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Telefono" class="form-label">Teléfono</label>
+                    <input asp-for="Telefono" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EmailContacto" class="form-label">Email de Contacto</label>
+                    <input asp-for="EmailContacto" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-dark-outline w-100">Guardar cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">CAMBIO DE CONTRASEÑA</div>
+            <form asp-controller="Ajustes" asp-action="CambiarPassword" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Contraseña Actual</label>
+                    <input name="PasswordActual" type="password" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nueva Contraseña</label>
+                    <input name="PasswordNueva" type="password" class="form-control" required minlength="6" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Confirmar Nueva Contraseña</label>
+                    <input name="ConfirmarPassword" type="password" class="form-control" required minlength="6" />
+                </div>
+                <button type="submit" class="btn btn-dark-outline w-100">Guardar contraseña</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card-panel">
+            <div class="fw-semibold mb-3">ADMINISTRACIÓN DE USUARIOS</div>
+            <p class="text-muted small">Da de alta, edita o desactiva cuentas de acceso al sistema.</p>
+            <i class="bi bi-people display-4 text-muted d-block mb-3"></i>
+            @if (User.IsInRole("Administrador"))
+            {
+                <a asp-controller="Usuarios" asp-action="Index" class="btn btn-dark w-100">
+                    <i class="bi bi-people-fill"></i> GESTIONAR USUARIOS
+                </a>
+            }
+            else
+            {
+                <p class="text-muted small mb-0">Solo un administrador puede gestionar usuarios.</p>
+            }
+        </div>
+    </div>
+</div>
